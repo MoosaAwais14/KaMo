@@ -15,6 +15,7 @@ SOURCES := 						\
 	kernel/irq.c 				\
 	kernel/irqchip.c 		\
 	kernel/i8259.c 			\
+	kernel/console.c 		\
 	kernel/exception.c 	\
 	locking/spinlock.c 	\
 	mm/mmu.c						\

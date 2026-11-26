@@ -9,8 +9,8 @@ SOURCES := \
 	main.c \
 	cpu.c \
 	interrupt.c \
-	irq.c \
-	console.c
+	irq.c	\
+	initcall.c
 
 OBJECTS := $(SOURCES:%=$(OUT)/%.o)
 

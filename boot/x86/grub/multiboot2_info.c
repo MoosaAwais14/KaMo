@@ -87,7 +87,7 @@ grub_err_t multiboot2_to_boot_info(uint32_t magic, uintptr_t ptr, boot_info_t* b
 
           if(fb->common.framebuffer_type == MULTIBOOT_FRAMEBUFFER_TYPE_RGB)
           {
-            boot_info->framebuffer.type = BOOT_INFO_FRAMEBUFFER_TYPE_TEXT;
+            boot_info->framebuffer.type = BOOT_INFO_FRAMEBUFFER_TYPE_GRAPHICS;
 
             boot_info->framebuffer.framebuffer_addr = fb->common.framebuffer_addr;
             boot_info->framebuffer.width            = fb->common.framebuffer_width;
@@ -104,7 +104,7 @@ grub_err_t multiboot2_to_boot_info(uint32_t magic, uintptr_t ptr, boot_info_t* b
           }
           else if(fb->common.framebuffer_type == MULTIBOOT_FRAMEBUFFER_TYPE_EGA_TEXT)
           {
-            boot_info->framebuffer.type = BOOT_INFO_FRAMEBUFFER_TYPE_GRAPHICS;
+            boot_info->framebuffer.type = BOOT_INFO_FRAMEBUFFER_TYPE_TEXT;
 
             boot_info->framebuffer.framebuffer_addr = fb->common.framebuffer_addr;
             boot_info->framebuffer.width  = fb->common.framebuffer_width;

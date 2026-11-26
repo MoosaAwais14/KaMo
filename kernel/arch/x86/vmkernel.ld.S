@@ -59,6 +59,36 @@ SECTIONS
   }
   _edata = .;
 
+  .init ALIGN(4K) : AT(ADDR(.init) - PAGE_OFFSET)
+  {
+    _sinit = .;
+
+    __init_begin = .;
+
+    *(.init.text)
+      *(.init.text.*)
+
+      *(.init.data)
+      *(.init.data.*)
+
+      *(.init.rodata)
+      *(.init.rodata.*)
+
+      . = ALIGN(8);
+
+    __initcall_start = .;
+
+    KEEP(*(.initcall))
+    KEEP(*(.initcall.*))
+
+      . = ALIGN(8);
+
+    __initcall_end = .;
+
+    __init_end = .;
+  }
+    _einit = .;
+
   .bss ALIGN(4K) (NOLOAD) : AT(ADDR(.bss) - PAGE_OFFSET)
   {
     _sbss = .;

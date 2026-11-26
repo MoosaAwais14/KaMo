@@ -15,7 +15,6 @@
 
 #include <kernel/start_kernel.h>
 #include <kernel/cpu.h>
-#include <kernel/console.h>
 
 #include <mm/mm.h>
 #include <mm/earlybump.h>
@@ -97,6 +96,7 @@ static void setup_bootstrap_paging(void)
   const range_t kernel_vm_ranges[] = {
     { .start = ALIGN_DOWN((addr_t)_stext, PAGE_SIZE), .end = ALIGN_UP((addr_t)_etext, PAGE_SIZE) - 1 },
     { .start = ALIGN_DOWN((addr_t)_sdata, PAGE_SIZE), .end = ALIGN_UP((addr_t)_edata, PAGE_SIZE) - 1 },
+    { .start = ALIGN_DOWN((addr_t)_sinit, PAGE_SIZE), .end = ALIGN_UP((addr_t)_einit, PAGE_SIZE) - 1},
     { .start = ALIGN_DOWN((addr_t)_sbss, PAGE_SIZE), .end = ALIGN_UP((addr_t)_ebss, PAGE_SIZE) - 1 },
     { .start = ALIGN_DOWN((addr_t)_srodata, PAGE_SIZE), .end = ALIGN_UP((addr_t)_erodata, PAGE_SIZE) - 1 }
   };
@@ -124,13 +124,13 @@ static void setup_bootstrap_paging(void)
     high_memory = __va(end) + 1;
   } while (memblock_memory_next(&iter, &memory) == MEMBLOCK_OK);
 
-  for (size_t i = 0; i < 3; i++)
+  for (size_t i = 0; i < 4; i++)
   {
     if (mmu_map(&kernel_pgd_space, kernel_vm_ranges[i].start, ___pa(kernel_vm_ranges[i].start), (kernel_vm_ranges[i].end - kernel_vm_ranges[i].start) + 1, MMU_FLAG_READ | MMU_FLAG_WRITE) != MMU_OK)
       local_safe_halt();
   }
 
-  if (mmu_map(&kernel_pgd_space, kernel_vm_ranges[3].start, ___pa(kernel_vm_ranges[3].start), (kernel_vm_ranges[3].end - kernel_vm_ranges[3].start) + 1, MMU_FLAG_READ) != MMU_OK)
+  if (mmu_map(&kernel_pgd_space, kernel_vm_ranges[4].start, ___pa(kernel_vm_ranges[4].start), (kernel_vm_ranges[4].end - kernel_vm_ranges[4].start) + 1, MMU_FLAG_READ) != MMU_OK)
     local_safe_halt();
 
   load_cr3(kernel_pgd_space.arch.cr3);
@@ -164,6 +164,7 @@ static int setup_kernel_reserves(void)
   const range_t kernel_vm_ranges[] = {
     { .start = ALIGN_DOWN((addr_t)_stext, PAGE_SIZE), .end = ALIGN_UP((addr_t)_etext, PAGE_SIZE) - 1 },
     { .start = ALIGN_DOWN((addr_t)_sdata, PAGE_SIZE), .end = ALIGN_UP((addr_t)_edata, PAGE_SIZE) - 1 },
+    { .start = ALIGN_DOWN((addr_t)_sinit, PAGE_SIZE), .end = ALIGN_UP((addr_t)_einit, PAGE_SIZE) - 1},
     { .start = ALIGN_DOWN((addr_t)_sbss, PAGE_SIZE), .end = ALIGN_UP((addr_t)_ebss, PAGE_SIZE) - 1 },
     { .start = ALIGN_DOWN((addr_t)_srodata, PAGE_SIZE), .end = ALIGN_UP((addr_t)_erodata, PAGE_SIZE) - 1 }
   };
