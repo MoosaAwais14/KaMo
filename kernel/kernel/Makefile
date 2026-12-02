@@ -10,7 +10,8 @@ SOURCES := \
 	cpu.c \
 	interrupt.c \
 	irq.c	\
-	initcall.c
+	initcall.c	\
+	kprint.c
 
 OBJECTS := $(SOURCES:%=$(OUT)/%.o)
 

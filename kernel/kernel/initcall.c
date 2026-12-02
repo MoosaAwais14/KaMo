@@ -7,7 +7,8 @@ int do_initcalls(void)
   const initcall_t* call;
   int ret;
 
-  for (call = (const initcall_t*)__initcall_start; call < (const initcall_t*)__initcall_end; call++) {
+  for (call = (const initcall_t*)__initcall_start; call < (const initcall_t*)__initcall_end; call++) 
+  {
     if (!call->func)
       continue;
 

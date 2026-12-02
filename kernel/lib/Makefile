@@ -6,7 +6,8 @@ $(error OUT is required. Usage: make ... OUT=<dir>)
 endif
 
 SOURCES := 				\
-	tree/rb_tree.c
+	tree/rb_tree.c	\
+	printf.c
 
 OBJECTS := $(SOURCES:%=$(OUT)/%.o)
 

@@ -1,4 +1,6 @@
+ifneq ($(filter clean,$(MAKECMDGOALS)),clean)
 include config.mk
+endif
 
 export ARCH
 export KERNEL_BOOTLOADER

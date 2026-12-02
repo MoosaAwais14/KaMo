@@ -18,6 +18,7 @@ KAMO_MAP := $(OUT)/kamo.map
 BOOT_OBJ      := $(PROJECT_OUT)/boot.o
 BOOT_LINK_OBJ := $(OUT)/boot.link.o
 KERNEL_OBJ    := $(PROJECT_OUT)/kernel.o
+LIBGCC        := $(shell $(CC) -print-libgcc-file-name)
 
 all: $(KAMO_ELF)
 
@@ -28,6 +29,7 @@ $(KAMO_ELF): $(BOOT_LINK_OBJ) $(KERNEL_OBJ) $(KAMO_LD)
 		-Map $(KAMO_MAP) \
 		$(BOOT_LINK_OBJ) \
 		$(KERNEL_OBJ) \
+		$(LIBGCC) \
 		-o $@
 
 $(KAMO_LD): $(KAMO_LD_S)

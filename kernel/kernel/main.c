@@ -15,7 +15,7 @@
 #include <asm/setup.h>
 #include <asm/exception.h>
 
-#include <drivers/console/console.h>
+#include <kernel/kprint.h>
 
 #include <lib/string.h>
 
@@ -58,10 +58,13 @@ void __noreturn continue_start_kernel(void)
     local_safe_halt();
   }
 
-  do_initcalls();
+  if(do_initcalls())
+  {
+    local_safe_halt();
+  }
 
-  console_write("Welcome to KAMO\n", strlen("Welcome to KAMO\n"));
-  console_write("This is the kernel\n", strlen("This is the kernel\n"));
+  kprintf("Hello!\n");
+  kprintf("I am %d\n", 10);
 
   local_safe_halt();
 }
