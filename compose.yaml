@@ -2,6 +2,8 @@ services:
   kamo:
     build:
       context: .
+      args:
+        PROFILE: x86-grub
     image: kamo:latest
     volumes:
       - ./out:/src/out

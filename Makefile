@@ -6,6 +6,7 @@ endif
 export PROFILE
 export ARCH
 export KERNEL_BOOTLOADER
+export TOOLCHAIN_TARGET
 export CC
 export LD
 export OBJCOPY
@@ -25,9 +26,9 @@ export PROJECT_OUT
 DOCKER ?= docker
 DOCKER_IMAGE ?= kamo:latest
 DOCKER_USER ?= $(shell id -u):$(shell id -g)
-DOCKER_CROSS_COMPILE ?= i686-linux-gnu-
+DOCKER_CROSS_COMPILE ?= $(TOOLCHAIN_TARGET)-
 
-.PHONY: all kamo boot kernel build package clean compile_commands docker docker-build docker-package docker-shell
+.PHONY: all kamo boot kernel build package clean compile_commands docker docker-build docker-toolchain docker-install-toolchain docker-package docker-shell
 
 all: boot kernel build
 
@@ -51,10 +52,16 @@ compile_commands:
 
 docker: docker-build
 
-docker-build:
-	$(DOCKER) build --build-arg PROFILE=$(PROFILE) --tag $(DOCKER_IMAGE) .
+docker-build: docker-toolchain
 
-docker-package: docker-build
+docker-toolchain:
+	$(DOCKER) build \
+		--build-arg "PROFILE=$(PROFILE)" \
+		--tag $(DOCKER_IMAGE) .
+
+docker-install-toolchain: docker-toolchain
+
+docker-package: docker-toolchain
 	$(DOCKER) run --rm \
 		--user "$(DOCKER_USER)" \
 		-e PROFILE="$(PROFILE)" \
