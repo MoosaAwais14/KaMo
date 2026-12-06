@@ -3,6 +3,17 @@
 
 ENTRY(_start)
 
+PHDRS
+{
+  boot_text   PT_LOAD FLAGS(5);
+  boot_rodata PT_LOAD FLAGS(4);
+  boot_data   PT_LOAD FLAGS(6);
+
+  kernel_text   PT_LOAD FLAGS(5);
+  kernel_rodata PT_LOAD FLAGS(4);
+  kernel_data   PT_LOAD FLAGS(6);
+}
+
 SECTIONS
 {
   . = LOAD_PHYSICAL_ADDR;
@@ -10,22 +21,22 @@ SECTIONS
   .boot.text ALIGN(4K) :
   {
     *(.boot.text)
-  }
+  } :boot_text
 
   .boot.rodata ALIGN(4K) :
   {
     *(.boot.rodata)
-  }
+  } :boot_rodata
 
   .boot.data ALIGN(4K) :
   {
     *(.boot.data)
-  }
+  } :boot_data
 
   .boot.bss ALIGN(4K) (NOLOAD) :
   {
     *(.boot.bss)
-  }
+  } :boot_data
 
   . = ALIGN(4K);
   . += PAGE_OFFSET;
@@ -35,7 +46,7 @@ SECTIONS
     _stext = .;
 
     *(.text*)
-  }
+  } :kernel_text
   _etext = .;
 
   .rodata ALIGN(4K) : AT(ADDR(.rodata) - PAGE_OFFSET)
@@ -43,7 +54,7 @@ SECTIONS
     _srodata = .;
 
     *(.rodata*)
-  }
+  } :kernel_rodata
   _erodata = .;
 
   .data ALIGN(4K) : AT(ADDR(.data) - PAGE_OFFSET)
@@ -56,38 +67,8 @@ SECTIONS
     __stack_top = .;
 
     *(.data*)
-  }
+  } :kernel_data
   _edata = .;
-
-  .init ALIGN(4K) : AT(ADDR(.init) - PAGE_OFFSET)
-  {
-    _sinit = .;
-
-    __init_begin = .;
-
-    *(.init.text)
-      *(.init.text.*)
-
-      *(.init.data)
-      *(.init.data.*)
-
-      *(.init.rodata)
-      *(.init.rodata.*)
-
-      . = ALIGN(8);
-
-    __initcall_start = .;
-
-    KEEP(*(.initcall))
-    KEEP(*(.initcall.*))
-
-      . = ALIGN(8);
-
-    __initcall_end = .;
-
-    __init_end = .;
-  }
-    _einit = .;
 
   .bss ALIGN(4K) (NOLOAD) : AT(ADDR(.bss) - PAGE_OFFSET)
   {
@@ -95,7 +76,7 @@ SECTIONS
 
     *(.bss*)
     *(COMMON)
-  }
+  } :kernel_data
   _ebss = .;
 
   . = ALIGN(4K);

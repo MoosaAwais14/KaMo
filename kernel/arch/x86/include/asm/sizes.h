@@ -1,5 +1,5 @@
-#ifndef ASM_SIZES_H
-#define ASM_SIZES_H
+#ifndef _ASM_SIZES_H
+#define _ASM_SIZES_H
 
 #define __KERNEL_STACK_SIZE   0x4000
 #define __KERNEL_STACK_ALIGN  0x1000

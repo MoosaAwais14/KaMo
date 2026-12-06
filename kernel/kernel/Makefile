@@ -6,12 +6,7 @@ $(error OUT is required. Usage: make ... OUT=<dir>)
 endif
 
 SOURCES := \
-	main.c \
-	cpu.c \
-	interrupt.c \
-	irq.c	\
-	initcall.c	\
-	kprint.c
+	main.c
 
 OBJECTS := $(SOURCES:%=$(OUT)/%.o)
 

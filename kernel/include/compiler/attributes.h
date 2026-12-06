@@ -1,5 +1,5 @@
-#ifndef COMPILER_ATTRIBUTES_H
-#define COMPILER_ATTRIBUTES_H
+#ifndef _COMPILER_ATTRIBUTES_H
+#define _COMPILER_ATTRIBUTES_H
 
 #define __always_inline   inline __attribute__((__always_inline__))
 

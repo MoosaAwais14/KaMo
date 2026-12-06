@@ -35,7 +35,7 @@ $(TARGET): $(KERNEL_BOOTLOADER)
 		-o $@
 
 $(KERNEL_BOOTLOADER):
-	$(MAKE) -C $(KERNEL_BOOTLOADER) CFLAGS="$(CFLAGS)" ASFLAGS="" OUT="$(OUT)"
+	$(MAKE) -C $(KERNEL_BOOTLOADER) CFLAGS="$(CFLAGS)" ASFLAGS="$(ASFLAGS)" OUT="$(OUT)"
 
 compile_commands:
 	printf '%s\n' $(COMMON_FLAGS) > compile_flags.txt

@@ -1,5 +1,5 @@
-#ifndef ASM_SETUP_H
-#define ASM_SETUP_H
+#ifndef _ASM_SETUP_H
+#define _ASM_SETUP_H
 
 #if !defined(__ASSEMBLER__) && !defined(LINKER_SCRIPT)
 

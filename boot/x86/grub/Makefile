@@ -1,9 +1,9 @@
 .PHONY: all
 .DELETE_ON_ERROR:
 
-SOURCES := \
-	entry.S \
-	main.c \
+SOURCES := 					\
+	entry_32.S 				\
+	main_32.c 				\
 	multiboot2_info.c \
 	uart.c
 

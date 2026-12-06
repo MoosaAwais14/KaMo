@@ -1,10 +1,10 @@
-#ifndef KERNEL_ADDRESS_H
-#define KERNEL_ADDRESS_H
+#ifndef _KERNEL_ADDRESS_H
+#define _KERNEL_ADDRESS_H
 
-#include <stdint.h>
+#include <kernel/types.h>
 
-typedef uintptr_t addr_t;
-typedef uint64_t phys_addr_t;
-typedef uintptr_t virt_addr_t;
+typedef uptr  addr_t;
+typedef u64   phys_addr_t;
+typedef uptr  virt_addr_t;
 
 #endif

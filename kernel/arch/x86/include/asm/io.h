@@ -1,77 +1,85 @@
-#ifndef ASM_IO_H
-#define ASM_IO_H
+#ifndef _ASM_IO_H
+#define _ASM_IO_H
 
 #if !defined(__ASSEMBLER__) && !defined(LINKER_SCRIPT)
 
-#include <stdint.h>
-
-#include <compiler/attributes.h>
 #include <kernel/address.h>
+#include <compiler/attributes.h>
 
-static __always_inline uint8_t inb(uint16_t port)
+static __always_inline u8 inb(u16 port)
 {
-  uint8_t rv;
+  u8 rv;
   __asm__ volatile("inb %1, %0" : "=a"(rv) : "dN"(port) : "memory");
   return rv;
 }
 
-static __always_inline void outb(uint16_t port, uint8_t data)
+static __always_inline void outb(u16 port, u8 data)
 {
   __asm__ volatile("outb %1, %0" ::"dN"(port), "a"(data) : "memory");
 }
 
-static __always_inline uint16_t inw(uint16_t port)
+static __always_inline u16 inw(u16 port)
 {
-  uint16_t rv;
+  u16 rv;
   __asm__ volatile("inw %1, %0" : "=a"(rv) : "dN"(port) : "memory");
   return rv;
 }
 
-static __always_inline void outw(uint16_t port, uint16_t data)
+static __always_inline void outw(u16 port, u16 data)
 {
   __asm__ volatile("outw %1, %0" ::"dN"(port), "a"(data) : "memory");
 }
 
-static __always_inline uint32_t inl(uint16_t port) {
-  uint32_t rv;
+static __always_inline u32 inl(u16 port) 
+{
+  u32 rv;
   __asm__ volatile ("inl %1, %0" : "=a"(rv) : "dN"(port) : "memory");
   return rv;
 }
 
-static __always_inline void outl(uint16_t port, uint32_t data) {
+static __always_inline void outl(u16 port, u32 data) 
+{
   __asm__ volatile ("outl %1, %0" :: "dN"(port), "a"(data) : "memory");
 }
 
-static __always_inline void writeb(virt_addr_t addr, uint8_t val) {
-  *(volatile uint8_t*)addr = val;
+static __always_inline void writeb(virt_addr_t addr, u8 val) 
+{
+  *(volatile u8*)addr = val;
 }
 
-static __always_inline uint8_t readb(virt_addr_t addr) {
-  return *(volatile uint8_t*)addr;
+static __always_inline u8 readb(virt_addr_t addr) 
+{
+  return *(volatile u8*)addr;
 }
 
-static __always_inline void writew(virt_addr_t addr, uint16_t val) {
-  *(volatile uint16_t*)addr = val;
+static __always_inline void writew(virt_addr_t addr, u16 val) 
+{
+  *(volatile u16*)addr = val;
 }
 
-static __always_inline uint16_t readw(virt_addr_t addr) {
-  return *(volatile uint16_t*)addr;
+static __always_inline u16 readw(virt_addr_t addr) 
+{
+  return *(volatile u16*)addr;
 }
 
-static __always_inline void writel(virt_addr_t addr, uint32_t val) {
-  *(volatile uint32_t*)addr = val;
+static __always_inline void writel(virt_addr_t addr, u32 val) 
+{
+  *(volatile u32*)addr = val;
 }
 
-static __always_inline uint32_t readl(virt_addr_t addr) {
-  return *(volatile uint32_t*)addr;
+static __always_inline u32 readl(virt_addr_t addr) 
+{
+  return *(volatile u32*)addr;
 }
 
-static __always_inline void writeq(virt_addr_t addr, uint64_t val) {
-  *(volatile uint64_t*)addr = val;
+static __always_inline void writeq(virt_addr_t addr, u64 val) 
+{
+  *(volatile u64*)addr = val;
 }
 
-static __always_inline uint64_t readq(virt_addr_t addr) {
-  return *(volatile uint64_t*)addr;
+static __always_inline u64 readq(virt_addr_t addr) 
+{
+  return *(volatile u64*)addr;
 }
 
 #endif

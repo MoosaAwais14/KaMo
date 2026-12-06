@@ -30,7 +30,8 @@ OBJDUMP := $(CROSS_COMPILE)objdump
 COMMON_FLAGS := 				\
 	-ffreestanding 				\
 	-fno-stack-protector 	\
-	-fno-pie 						\
+	-fno-pie 							\
+	-O2										\
 	$(ARCH_FLAGS)
 
 CFLAGS := $(COMMON_FLAGS) -std=gnu11

@@ -1,8 +1,7 @@
 #include "grub.h"
+#include <string.h>
 
-#include <lib/string.h>
-
-grub_err_t multiboot2_to_boot_info(uint32_t magic, uintptr_t ptr, boot_info_t* boot_info)
+grub_err_t multiboot2_to_boot_info(u32 magic, uptr ptr, boot_info_t* boot_info)
 {
   if(!boot_info || !ptr)
     return GRUB_ERR_BAD_ARGS;
@@ -12,10 +11,10 @@ grub_err_t multiboot2_to_boot_info(uint32_t magic, uintptr_t ptr, boot_info_t* b
   if(MULTIBOOT2_BOOTLOADER_MAGIC != magic)
     return GRUB_ERR_BAD_MAGIC;
 
-  void* mb2 = (void*)(uintptr_t)ptr;
+  void* mb2 = (void*)(uptr)ptr;
 
-  struct multiboot_tag* tag;
-  for(tag = (void*)((uintptr_t)ptr + 0x08); tag->type != MULTIBOOT_TAG_TYPE_END; tag = (void*)(ALIGN_UP((uintptr_t)tag + tag->size, MULTIBOOT_TAG_ALIGN)))
+  struct multiboot_tag* tag;                                                                                      
+  for(tag = (void*)((uptr)ptr + 0x08); tag->type != MULTIBOOT_TAG_TYPE_END; tag = (void*)((((uptr)tag + tag->size) + (MULTIBOOT_TAG_ALIGN - 1)) & ~(MULTIBOOT_TAG_ALIGN - 1)))
   {
     if (tag->size == 0)
       break;
@@ -38,20 +37,20 @@ grub_err_t multiboot2_to_boot_info(uint32_t magic, uintptr_t ptr, boot_info_t* b
         {
           struct multiboot_tag_mmap* mmap = (void*)tag;
 
-          for(multiboot_memory_map_t* entry = mmap->entries; (uintptr_t)entry < (uintptr_t)mmap + mmap->size; entry = (void*)((uintptr_t)entry + mmap->entry_size))
+          for(multiboot_memory_map_t* entry = mmap->entries; (uptr)entry < (uptr)mmap + mmap->size; entry = (void*)((uptr)entry + mmap->entry_size))
           {
             if(boot_info->memory_map.count >= BOOT_INFO_MEMORY_MAP_COUNT_MAX)
             {
               return GRUB_ERR_MMAP_MAXED;
             }
 
-            uint64_t address = entry->addr;
-            uint64_t length = entry->len;
+            u64 address = entry->addr;
+            u64 length = entry->len;
 
             if (length == 0 || address > UINTPTR_MAX)
               continue;
 
-            uint64_t addressable_length = (uint64_t)UINTPTR_MAX - address + 1;
+            u64 addressable_length = (u64)UINTPTR_MAX - address + 1;
             if (length > addressable_length)
               length = addressable_length;
 
@@ -110,7 +109,7 @@ grub_err_t multiboot2_to_boot_info(uint32_t magic, uintptr_t ptr, boot_info_t* b
             boot_info->framebuffer.width  = fb->common.framebuffer_width;
             boot_info->framebuffer.height = fb->common.framebuffer_height;
             boot_info->framebuffer.pitch  = fb->common.framebuffer_pitch;
-            boot_info->framebuffer.bpp = sizeof(uint16_t) * 8; 
+            boot_info->framebuffer.bpp = sizeof(u16) * 8; 
           }
 
           break;
@@ -119,13 +118,13 @@ grub_err_t multiboot2_to_boot_info(uint32_t magic, uintptr_t ptr, boot_info_t* b
       case MULTIBOOT_TAG_TYPE_ACPI_OLD:
         {
           struct multiboot_tag_old_acpi* acpi = (void*)tag;
-          boot_info->firmware.acpi_rsdp = (uint64_t)acpi->rsdp;
+          boot_info->firmware.acpi_rsdp = (u64)acpi->rsdp;
           break;
         }
       case MULTIBOOT_TAG_TYPE_ACPI_NEW:
         {
           struct multiboot_tag_new_acpi* acpi = (void*)tag;
-          boot_info->firmware.acpi_rsdp = (uint64_t)acpi->rsdp;
+          boot_info->firmware.acpi_rsdp = (u64)acpi->rsdp;
           break;
         }
     }

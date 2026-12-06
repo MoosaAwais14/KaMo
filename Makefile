@@ -20,9 +20,9 @@ export PROJECT_DIR
 PROJECT_OUT := $(PROJECT_DIR)/out/$(ARCH)/$(KERNEL_BOOTLOADER)
 export PROJECT_OUT
 
-.PHONY: all kamo boot kernel userspace build package clean compile_commands
+.PHONY: all kamo boot kernel build package clean compile_commands
 
-all: boot kernel userspace build
+all: boot kernel build
 
 kamo: all
 
@@ -34,9 +34,6 @@ boot:
 
 kernel:
 	$(MAKE) -C kernel
-
-userspace:
-	$(MAKE) -C userspace
 
 package: boot kernel
 	$(MAKE) -C build package

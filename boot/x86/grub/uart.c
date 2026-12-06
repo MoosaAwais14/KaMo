@@ -3,18 +3,18 @@
 #include <asm/io.h>
 #include <asm/cpu.h>
 
-#define UART_CLOCK 1843200
+#define UART_CLOCK  1843200
 
-#define UART_LCR_DLAB (1 << 7) 
-#define UART_LCR_8N1  ((1 << 1) | (1 << 0)) 
+#define UART_LCR_DLAB   (1 << 7) 
+#define UART_LCR_8N1    ((1 << 1) | (1 << 0)) 
 
 #define UART_FCR_ENABLE     (1 << 0)
 #define UART_FCR_CLEAR_RX   (1 << 1)
 #define UART_FCR_CLEAR_TX   (1 << 2)
 #define UART_FCR_TRIGGER_14 ((1 << 7) | (1 << 6))
 
-#define UART_MCR_DTR (1 << 0)
-#define UART_MCR_RTS (1 << 1)
+#define UART_MCR_DTR  (1 << 0)
+#define UART_MCR_RTS  (1 << 1)
 #define UART_MCR_OUT2 (1 << 3)
 
 #define UART_LSR_THRE (1 << 5) 
@@ -29,24 +29,21 @@ enum {
 };
 
 struct uart_s {
-  uint16_t port_addr;
-  uint16_t baud_rate;
-  uint8_t is_initialized;
+  u16 port_addr;
+  u16 baud_rate;
+  u8 is_initialized;
 };
+
+static inline u16 uart_divisor(u16 baud_rate);
 
 static struct uart_s uart = { 0 };
 
-static inline uint16_t uart_divisor(uint16_t baud_rate)
-{
-  return UART_CLOCK / (16 * baud_rate);
-}
-
-grub_err_t uart_init(uint16_t port_address, uint16_t baud_rate)
+grub_err_t uart_init(u16 port_address, u16 baud_rate)
 {
   if (uart.is_initialized)
     return GRUB_ERR_ALREADY_INITIALIZED;
 
-  uint16_t divisor = uart_divisor(baud_rate);
+  u16 divisor = uart_divisor(baud_rate);
 
   x86_outb(port_address + UART_REG_IER, 0);
 
@@ -79,7 +76,7 @@ void uart_shutdown(void)
   uart.is_initialized = 0;
 }
 
-grub_err_t uart_write_byte(int8_t data)
+grub_err_t uart_write_byte(i8 data)
 {
   if (!uart.is_initialized)
     return GRUB_ERR_NOT_INITIALIZED;
@@ -92,3 +89,7 @@ grub_err_t uart_write_byte(int8_t data)
   return GRUB_OK;
 }
 
+static inline u16 uart_divisor(u16 baud_rate)
+{
+  return UART_CLOCK / (16 * baud_rate);
+}

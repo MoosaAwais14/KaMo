@@ -3,8 +3,8 @@
 
 OUT := $(PROJECT_OUT)/link
 
-KAMO_LD_S := $(PROJECT_DIR)/kernel/arch/$(ARCH)/vmkernel.ld.S
-KAMO_LD   := $(OUT)/vmkernel.ld
+KAMO_LD_S := $(PROJECT_DIR)/kernel/arch/$(ARCH)/virt_kernel.ld.S
+KAMO_LD   := $(OUT)/virt_kernel.ld
 KAMO_LD_DEP := $(KAMO_LD).d
 
 LINKER_CPPFLAGS := \
@@ -55,4 +55,3 @@ $(BOOT_LINK_OBJ): $(BOOT_OBJ)
 		$< $@
 
 -include $(KAMO_LD_DEP)
-

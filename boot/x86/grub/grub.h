@@ -1,8 +1,7 @@
-#ifndef GRUB_H
-#define GRUB_H
+#ifndef _GRUB_H
+#define _GRUB_H
 
-#include <stdint.h>
-#include <stddef.h>
+#include <kernel/types.h>
 
 typedef enum grub_err_e {
   GRUB_ERR_MMAP_MAXED = 3,
@@ -24,15 +23,15 @@ typedef enum grub_err_e {
 
 #include "multiboot2.h"
 
-#define GRUB_MULTIBOOT_HEADER(arch, length)                                    \
-  (struct multiboot_header){                                                    \
-    .magic = (uint32_t)MULTIBOOT2_HEADER_MAGIC,                                 \
-    .architecture = (uint32_t)arch,                                             \
-    .header_length = (uint32_t)length,                                          \
-    .checksum = (uint32_t)(-(uint32_t)(MULTIBOOT2_HEADER_MAGIC + arch + length))\
+#define GRUB_MULTIBOOT_HEADER(arch, length)                             \
+  (struct multiboot_header){                                            \
+    .magic = (u32)MULTIBOOT2_HEADER_MAGIC,                              \
+    .architecture = (u32)arch,                                          \
+    .header_length = (u32)length,                                       \
+    .checksum = (u32)(-(u32)(MULTIBOOT2_HEADER_MAGIC + arch + length))  \
   }
 
-#define GRUB_MULTIBOOT_HEADER_TAG(type, flags, size, ...)\
+#define GRUB_MULTIBOOT_HEADER_TAG(type, flags, size, ...) \
   INT16_TO_LE_BYTES(type),                                \
   INT16_TO_LE_BYTES(flags),                               \
   INT32_TO_LE_BYTES(size),                                \
@@ -41,7 +40,7 @@ typedef enum grub_err_e {
 typedef struct grub_multiboot_header_s 
 {
   struct multiboot_header header;
-  uint8_t tags_raw[];
+  u8 tags_raw[];
 } __attribute__ ((__packed__)) grub_multiboot_header_t;
 
 /*
@@ -50,9 +49,9 @@ typedef struct grub_multiboot_header_s
   *
 */
 
-extern grub_err_t uart_init(uint16_t port_address, uint16_t baud_rate);
+extern grub_err_t uart_init(u16 port_address, u16 baud_rate);
 extern void uart_shutdown(void);
-extern grub_err_t uart_write_byte(int8_t data);
+extern grub_err_t uart_write_byte(i8 data);
 
 /*
   * 
@@ -62,7 +61,7 @@ extern grub_err_t uart_write_byte(int8_t data);
 
 #include <kernel/boot_info.h>
 
-extern grub_err_t multiboot2_to_boot_info(uint32_t magic, uintptr_t ptr, boot_info_t* boot_info);
+extern grub_err_t multiboot2_to_boot_info(u32 magic, uptr ptr, boot_info_t* boot_info);
 
 /*
   * 
