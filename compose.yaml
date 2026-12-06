@@ -1,0 +1,7 @@
+services:
+  kamo:
+    build:
+      context: .
+    image: kamo:latest
+    volumes:
+      - ./out:/src/out

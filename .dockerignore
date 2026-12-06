@@ -1,0 +1,5 @@
+.git
+.cache
+out
+compile_commands.json
+compile_flags.txt

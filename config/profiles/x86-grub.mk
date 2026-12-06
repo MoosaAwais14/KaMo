@@ -1,0 +1,2 @@
+ARCH ?= x86
+KERNEL_BOOTLOADER ?= grub

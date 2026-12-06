@@ -1,8 +1,16 @@
+PROJECT_ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+
+PROFILE ?= x86-grub
+PROFILE_CONFIG := $(PROJECT_ROOT)config/profiles/$(PROFILE).mk
+ifeq ($(wildcard $(PROFILE_CONFIG)),)
+$(error Unsupported PROFILE '$(PROFILE)': expected configuration at $(PROFILE_CONFIG))
+endif
+include $(PROFILE_CONFIG)
+
 ifndef ARCH
-$(error ARCH is required. Usage: make ARCH=<architecture> KERNEL_BOOTLOADER=<bootloader>)
+$(error ARCH is required. Select PROFILE=<profile> or set ARCH=<architecture>)
 endif
 
-PROJECT_ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 ARCH_CONFIG := $(PROJECT_ROOT)config/arch/$(ARCH).mk
 ifeq ($(wildcard $(ARCH_CONFIG)),)
 $(error Unsupported ARCH '$(ARCH)': expected configuration at $(ARCH_CONFIG))
@@ -14,7 +22,7 @@ $(error $(ARCH_CONFIG) must define CROSS_COMPILE; use an empty value for host to
 endif
 
 ifndef KERNEL_BOOTLOADER
-$(error KERNEL_BOOTLOADER is required. Usage: make KERNEL_BOOTLOADER=<bootloader_folder_name>)
+$(error KERNEL_BOOTLOADER is required. Select PROFILE=<profile> or set KERNEL_BOOTLOADER=<bootloader>)
 endif
 
 BOOTLOADER_MAKEFILE := $(PROJECT_ROOT)boot/$(ARCH)/$(KERNEL_BOOTLOADER)/Makefile
