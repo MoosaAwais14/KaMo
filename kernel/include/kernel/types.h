@@ -1,6 +1,8 @@
 #ifndef _TYPES_H
 #define _TYPES_H
 
+#if !defined(__ASSEMBLER__) && !defined(LINKER_SCRIPT)
+
 #include <stdint.h>
 #include <stddef.h>
 
@@ -18,5 +20,7 @@ typedef size_t    usize;
 
 typedef uintptr_t uptr;
 typedef intptr_t  iptr;
+
+#endif
 
 #endif

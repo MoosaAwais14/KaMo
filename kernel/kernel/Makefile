@@ -5,8 +5,11 @@ ifndef OUT
 $(error OUT is required. Usage: make ... OUT=<dir>)
 endif
 
-SOURCES := \
-	main.c
+SOURCES := 		\
+	main.c			\
+	percpu.c		\
+	cpu.c				\
+	interrupt.c \
 
 OBJECTS := $(SOURCES:%=$(OUT)/%.o)
 

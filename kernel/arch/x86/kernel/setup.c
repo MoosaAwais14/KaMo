@@ -1,6 +1,6 @@
 #include <asm/setup.h>
 
-void __noreturn setup_arch(void)
+void setup_arch(void)
 {
-  for(;;);
+  
 }

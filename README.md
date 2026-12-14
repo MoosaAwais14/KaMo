@@ -12,25 +12,13 @@ cross-compiler or GRUB build tools on your host. The default profile is
 
 ```sh
 make PROFILE=x86-grub docker-toolchain
-make PROFILE=x86-grub docker-package
 ```
 
-`docker-toolchain` builds the profile's Docker image, installing a bare-metal
-`i686-elf` cross-toolchain from pinned GNU Binutils and GCC releases into that
-image. This leaves your host unchanged. The first build takes longer, but Docker
-caches the toolchain layer. The profile contains the required target, versions,
-and SHA-256 checksums; missing or malformed build arguments make the image build
-fail. `docker-install-toolchain` is an alias.
+To build in the container, run:
 
-`docker-package` uses that image to compile the kernel and bootloader and create
-the bootable ISO at `out/x86/grub/kamo.iso`. It also builds the image first if
-needed, so you can run it directly.
-
-`make PROFILE=x86-grub docker-build` is an alias for building the toolchain image.
-Profiles live in `config/profiles/` as shared `.conf` files read by both Make
-and Docker. Docker setup helpers are in `docker/`; the root `Dockerfile` only
-assembles the stages. Architecture settings remain in `config/arch/`, and
-bootloader sources remain in `boot/<arch>/<bootloader>/`.
+```sh
+make PROFILE=x86-grub docker-package
+```
 
 To open a shell in the build container, run:
 

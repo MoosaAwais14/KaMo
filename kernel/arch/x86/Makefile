@@ -6,7 +6,11 @@ $(error OUT is required. Usage: make ... OUT=<dir>)
 endif
 
 SOURCES := 						\
-	kernel/setup.c
+	kernel/setup.c			\
+	kernel/gdt_32.c			\
+	kernel/idt_32.c 		\
+	kernel/idt_32.S 		\
+	kernel/percpu_32.c	\
 
 OBJECTS := $(SOURCES:%=$(OUT)/%.o)
 
