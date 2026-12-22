@@ -20,7 +20,7 @@ static inline void gdt_set_gate_32(gdt_entry_32_t* entry, u32 base, u32 limit, u
   entry->access = access;
 }
 
-static inline void gdt_load_32(const void *gdt_ptr, u16 code_sel, u16 data_sel) 
+static inline void gdtr_load_32(const void *gdtr, u16 code_sel, u16 data_sel) 
 {
   __asm__ volatile (
     "lgdt (%0)\n\t"
@@ -39,7 +39,7 @@ static inline void gdt_load_32(const void *gdt_ptr, u16 code_sel, u16 data_sel)
     "1:\n\t"
 
     :
-    : "r"(gdt_ptr), "r"(data_sel), "r"(code_sel)
+    : "r"(gdtr), "r"(data_sel), "r"(code_sel)
     : "ax", "memory"
   );
 }
@@ -62,19 +62,15 @@ static inline void gdt_load_segments_32(u16 code_sel, u16 data_sel)
   );
 }
 
-static inline void seg_set_gs_32(u16 gs_sel)
+static inline void gdt_load_gs_32(u16 gs_sel)
 {
   __asm__ volatile ("movw %0, %%gs" : : "r"(gs_sel) : "memory");
-}
-
-static inline void seg_set_fs_32(u16 fs_sel)
-{
-  __asm__ volatile ("movw %0, %%fs" : : "r"(fs_sel) : "memory");
 }
 
 #include <asm/percpu.h>
 
 extern int gdt_early_setup_32(arch_cpu_info_32_t* arch_cpu);
+extern int gdt_percpu_setup_32(arch_cpu_info_32_t* arch_cpu);
 
 #endif
 

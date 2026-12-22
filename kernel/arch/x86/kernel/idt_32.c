@@ -35,7 +35,7 @@ void idt_dispatch_32(idt_frame_32_t* idt_frame)
 
 static void idt_init_defaults(idt_entry_32_t* table)
 {
-  for (u32 vector = 0; vector < IDT_ENTRY_COUNT_32; vector++) 
+  for(u32 vector = 0; vector < IDT_ENTRY_COUNT_32; vector++) 
   {
     idt_entry_32_t* entry = &table[vector];
     u32 stub_entry = (u32)idt_default_stubs[vector];
@@ -47,10 +47,10 @@ static void idt_init_defaults(idt_entry_32_t* table)
 
 static inline u8 idt_default_flags(u32 vector)
 {
-  if (vector == 3 || vector == 4)
+  if(vector == 3 || vector == 4)
     return IDT_USER_TRAP_GATE_32;
 
-  if (vector < IDT_IRQ_VECTOR_BASE_32)
+  if(vector < IDT_IRQ_VECTOR_BASE_32)
     return IDT_DEFAULT_INTERRUPT_GATE_32;
 
   return IDT_DEFAULT_INTERRUPT_GATE_32;

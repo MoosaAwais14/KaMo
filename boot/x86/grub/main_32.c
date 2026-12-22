@@ -40,7 +40,7 @@ __noreturn void grub2_start32(u32 magic, u32 ptr)
   {
     puts("Memory map:\n");
 
-    for (u16 i = 0; i < grub2_boot_info.memory_map.count; i++) {
+    for(u16 i = 0; i < grub2_boot_info.memory_map.count; i++) {
         const boot_info_memory_map_entry_t *entry = &grub2_boot_info.memory_map.map[i];
 
         puts("  [");
@@ -51,7 +51,7 @@ __noreturn void grub2_start32(u32 magic, u32 ptr)
 
         puts("] ");
 
-        if (entry->type == BOOT_INFO_MEMORY_TYPE_USABLE)
+        if(entry->type == BOOT_INFO_MEMORY_TYPE_USABLE)
             puts("USABLE\n");
         else
             puts("UNUSABLE\n");
@@ -167,7 +167,7 @@ static void print_int32(i32 value)
 
   buf[i] = '\0';
 
-  if (value < 0) n = (i32)(-(value + 1)) + 1;
+  if(value < 0) n = (i32)(-(value + 1)) + 1;
   else n = (i32)value;
 
   do 
@@ -176,7 +176,7 @@ static void print_int32(i32 value)
     n /= 10;
   } while (n > 0);
 
-  if (value < 0) buf[--i] = '-';
+  if(value < 0) buf[--i] = '-';
 
   puts(&buf[i]);
 }
@@ -188,7 +188,7 @@ static void print_hex64(u64 value)
 
   buf[16] = '\0';
 
-  for (int i = 15; i >= 0; i--) 
+  for(int i = 15; i >= 0; i--) 
   {
     buf[i] = hex[value & 0xF];
     value >>= 4;

@@ -18,5 +18,8 @@ int arch_percpu_early_init_32(arch_cpu_info_32_t* arch_cpu)
   if(idt_early_setup_32(arch_cpu))
     return -3;
 
+  if(gdt_percpu_setup_32(arch_cpu))
+    return -4;
+
   return 0;
 }

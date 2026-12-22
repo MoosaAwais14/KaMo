@@ -16,7 +16,7 @@ grub_err_t multiboot2_to_boot_info(u32 magic, uptr ptr, boot_info_t* boot_info)
   struct multiboot_tag* tag;                                                                                      
   for(tag = (void*)((uptr)ptr + 0x08); tag->type != MULTIBOOT_TAG_TYPE_END; tag = (void*)((((uptr)tag + tag->size) + (MULTIBOOT_TAG_ALIGN - 1)) & ~(MULTIBOOT_TAG_ALIGN - 1)))
   {
-    if (tag->size == 0)
+    if(tag->size == 0)
       break;
 
     switch(tag->type)
@@ -47,11 +47,11 @@ grub_err_t multiboot2_to_boot_info(u32 magic, uptr ptr, boot_info_t* boot_info)
             u64 address = entry->addr;
             u64 length = entry->len;
 
-            if (length == 0 || address > UINTPTR_MAX)
+            if(length == 0 || address > UINTPTR_MAX)
               continue;
 
             u64 addressable_length = (u64)UINTPTR_MAX - address + 1;
-            if (length > addressable_length)
+            if(length > addressable_length)
               length = addressable_length;
 
             boot_info_memory_map_entry_t* e = &boot_info->memory_map.map[boot_info->memory_map.count++];

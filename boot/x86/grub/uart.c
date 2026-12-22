@@ -40,7 +40,7 @@ static struct uart_s uart = { 0 };
 
 grub_err_t uart_init(u16 port_address, u16 baud_rate)
 {
-  if (uart.is_initialized)
+  if(uart.is_initialized)
     return GRUB_ERR_ALREADY_INITIALIZED;
 
   u16 divisor = uart_divisor(baud_rate);
@@ -67,7 +67,7 @@ grub_err_t uart_init(u16 port_address, u16 baud_rate)
 
 void uart_shutdown(void)
 {
-  if (!uart.is_initialized)
+  if(!uart.is_initialized)
     return;
 
   x86_outb(uart.port_addr + UART_REG_IER, 0);
@@ -78,7 +78,7 @@ void uart_shutdown(void)
 
 grub_err_t uart_write_byte(i8 data)
 {
-  if (!uart.is_initialized)
+  if(!uart.is_initialized)
     return GRUB_ERR_NOT_INITIALIZED;
 
   while ((x86_inb(uart.port_addr + UART_REG_LSR) & UART_LSR_THRE) == 0)

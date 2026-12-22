@@ -14,10 +14,14 @@ int cpu_early_init(u32 cpu_id)
     return -2;
 
   cpu->cpu_id = cpu_id;
-  cpu->online = -1;
+  cpu->online = 0;
+  atomic_init_val(&cpu->preempt, 0);
+  atomic_init_val(&cpu->in_irq, 0);
 
   if(percpu_early_init(cpu))
     return -3;
+
+  cpu->online = -1;
 
   return 0;
 }
