@@ -1,48 +1,28 @@
 #ifndef _ASM_IRQFLAGS_H
 #define _ASM_IRQFLAGS_H
 
-#if !defined(__ASSEMBLER__) && !defined(LINKER_SCRIPT)
+#include <asm/irqflags_32.h>
 
-#include <kernel/types.h>
-#include <compiler/attributes.h>
+#if !defined(__ASSEMBLER__) && !defined(LINKER_SCRIPT)
 
 static __always_inline void local_irq_disable(void)
 {
-  __asm__ volatile("cli" ::: "memory");
+  arch_local_irq_disable_32();
 }
 
 static __always_inline void local_irq_enable(void)
 {
-  __asm__ volatile("sti" ::: "memory");
+  arch_local_irq_enable_32();
 }
 
-static __always_inline u32 local_save_flags(void) {
-  u32 flags;
-  __asm__ volatile(
-    "pushfl\n\t"
-    "popl %0"
-    : "=r"(flags)
-    :
-    : "memory"
-  );
-  return flags;
-}
-
-static __always_inline void local_restore_flags(u32 flags) {
-  __asm__ volatile(
-    "pushl %0\n\t"
-    "popfl"
-    :
-    : "r"(flags)
-    : "memory", "cc"
-  );
-}
-
-static __always_inline u32 local_irq_save(void)
+static __always_inline void local_irq_restore(irq_flags_t flags)
 {
-  u32 flags = local_save_flags();
-  local_irq_disable();
-  return flags;
+  arch_local_irq_restore_32(flags);
+}
+
+static __always_inline irq_flags_t local_irq_save(void)
+{
+  return arch_local_irq_save_32();
 }
 
 #endif

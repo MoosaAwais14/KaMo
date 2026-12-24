@@ -3,6 +3,7 @@
 #include <kernel/interrupt.h>
 #include <kernel/cpu.h>
 #include <asm/setup.h>
+#include <asm/processor.h>
 #include <asm/irqflags.h>
 
 boot_info_t kernel_boot_info;
@@ -16,5 +17,8 @@ void __noreturn start_kernel(void)
   
   setup_arch();
   
-  for(;;);
+  for(;;)
+  {
+    arch_cpu_idle();
+  }
 }

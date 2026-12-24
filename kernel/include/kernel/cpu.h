@@ -19,9 +19,33 @@ typedef struct cpu_info_s {
 
 extern int cpu_early_init(u32 cpu_id);
 
-static __always_inline cpu_info_t* get_current_cpu(void)
+static __always_inline cpu_info_t* get_local_cpu(void)
 {
   return arch_percpu_get_cpu();
+}
+
+static __always_inline void local_preempt_disable(void)
+{
+  cpu_info_t* current = get_local_cpu();
+  atomic_inc(&current->preempt);
+}
+
+static __always_inline void local_preempt_enable(void)
+{
+  cpu_info_t* current = get_local_cpu();
+  atomic_dec(&current->preempt);
+}
+
+static __always_inline void local_enter_irq(void)
+{
+  cpu_info_t* current = get_local_cpu();
+  atomic_inc(&current->in_irq);
+}
+
+static __always_inline void local_exit_irq(void)
+{
+  cpu_info_t* current = get_local_cpu();
+  atomic_dec(&current->in_irq);
 }
 
 #endif
