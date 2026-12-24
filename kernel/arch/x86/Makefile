@@ -11,6 +11,8 @@ SOURCES := 						\
 	kernel/idt_32.c 		\
 	kernel/idt_32.S 		\
 	kernel/percpu_32.c	\
+	kernel/irq.c 				\
+	kernel/i8259.c
 
 OBJECTS := $(SOURCES:%=$(OUT)/%.o)
 

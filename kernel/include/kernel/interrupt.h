@@ -2,6 +2,7 @@
 #define _KERNEL_INTERRUPT_H
 
 #include <kernel/types.h>
+#include <kernel/spinlock.h>
 
 #define INTERRUPT_VECTOR_COUNT 256
 
@@ -22,11 +23,12 @@ typedef struct interrupt_desc_s {
   u32 vector;
   interrupt_type_t type;
   u32 irq;
-  // TODO: Add lock
+  spinlock_t lock;
 } interrupt_desc_t;
 
 extern int interrupt_setup(void);
-
+extern int interrupt_set_type(u32 vector, interrupt_type_t type);
+extern int interrupt_set_irq(u32 vector, u32 irq);
 extern void interrupt_dispatch(interrupt_context_t* context);
 
 #endif

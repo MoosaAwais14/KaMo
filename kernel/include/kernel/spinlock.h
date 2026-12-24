@@ -11,7 +11,7 @@ typedef struct spinlock_s {
   arch_spinlock_t raw;
 } spinlock_t;
 
-#define SPINLOCK_INIT { .raw = ARCH_SPINLOCK_INIT }
+#define SPINLOCK_INIT (spinlock_t){ .raw = ARCH_SPINLOCK_INIT }
 
 static __always_inline u8 spinlock_test(spinlock_t* lock)
 {

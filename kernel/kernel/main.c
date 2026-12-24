@@ -2,6 +2,7 @@
 #include <compiler/attributes.h>
 #include <kernel/interrupt.h>
 #include <kernel/cpu.h>
+#include <kernel/irq.h>
 #include <asm/setup.h>
 #include <asm/processor.h>
 #include <asm/irqflags.h>
@@ -14,7 +15,8 @@ void __noreturn start_kernel(void)
 
   interrupt_setup();
   cpu_early_init(0);
-  
+  irq_init();
+
   setup_arch();
   
   for(;;)

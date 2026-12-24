@@ -10,6 +10,7 @@ SOURCES := 		\
 	percpu.c		\
 	cpu.c				\
 	interrupt.c \
+	irq.c
 
 OBJECTS := $(SOURCES:%=$(OUT)/%.o)
 
